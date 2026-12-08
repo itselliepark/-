@@ -93,7 +93,7 @@ const BUB_THEM: React.CSSProperties = {background: '#E9E9EB', color: '#111'};
 const BUB_ME: React.CSSProperties = {background: '#0A84FF', color: '#fff'};
 const ChatPanel: React.FC<{c: NonNullable<EditSpec['chats']>[number]; t: number; fps: number; skin: SkinDef}> = ({c, t, fps, skin}) => {
   const msgs = c.msgs.filter((m) => t >= m.t).slice(-4);
-  const surface: React.CSSProperties = {...skin.surface, background: 'rgba(255,255,255,.84)', borderRadius: 44, width: 820, padding: '26px 32px', display: 'flex', flexDirection: 'column', gap: 14};
+  const surface: React.CSSProperties = {...skin.surface, background: 'rgba(255,255,255,.80)', borderRadius: 44, width: 820, padding: '26px 32px', display: 'flex', flexDirection: 'column', gap: 14};
   if (c.kind === 'mail') {
     return (
       <div style={surface}>
@@ -112,7 +112,7 @@ const ChatPanel: React.FC<{c: NonNullable<EditSpec['chats']>[number]; t: number;
   }
   if (c.kind === 'person') {
     // Face-to-face talk: a black silhouette of the other person with plain speech bubbles beside it (no phone UI).
-    const bub: React.CSSProperties = {...GLASS_FX, background: 'rgba(255,255,255,.9)', color: '#111', fontFamily: 'PretendardSB', fontSize: 36, lineHeight: 1.3,
+    const bub: React.CSSProperties = {...GLASS_FX, background: 'rgba(255,255,255,.80)', border: '1.5px solid rgba(255,255,255,.7)', color: '#111', fontFamily: 'PretendardSB', fontSize: 36, lineHeight: 1.3,
       padding: '18px 30px', borderRadius: 40, boxShadow: '0 8px 24px rgba(0,0,0,.18)', maxWidth: 640};
     return (
       <div style={{width: 960, display: 'flex', alignItems: 'flex-start', gap: 22}}>
