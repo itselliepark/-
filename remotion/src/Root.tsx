@@ -4,6 +4,7 @@ import {ElliEdit} from './elli/ElliEdit';
 import {layoff} from './elli/layoff';
 import {celpip} from './elli/celpip';
 import {mala} from './elli/mala';
+import {scam} from './elli/scam';
 
 export const Root: React.FC = () => (
   <>
@@ -52,6 +53,15 @@ export const Root: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{spec: {...mala, subs: []}, skin: 'frost80' as const}}
+    />
+    <Composition
+      id="Scam"
+      component={ElliEdit}
+      durationInFrames={Math.round(scam.duration * 30)}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{spec: scam, skin: 'frost80' as const}}
     />
   </>
 );
