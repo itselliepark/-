@@ -105,9 +105,7 @@ const ChatPanel: React.FC<{c: NonNullable<EditSpec['chats']>[number]; t: number;
         <div style={{fontFamily: 'PretendardB', fontSize: 38, color: '#111'}}>{c.title}</div>
         {c.subtitle ? <div style={{fontFamily: 'PretendardSB', fontSize: 32, color: '#111'}}>{c.subtitle}</div> : null}
         {msgs.map((m) => (
-          <Pop key={m.text} from={Math.round(m.t * fps)}>
-            <div style={{fontFamily: 'PretendardM', fontSize: 32, color: '#3a3a3c', lineHeight: 1.35}}>{m.text}</div>
-          </Pop>
+          <div key={m.text} style={{fontFamily: 'PretendardM', fontSize: 32, color: '#3a3a3c', lineHeight: 1.35}}>{m.text}</div>
         ))}
       </div>
     );

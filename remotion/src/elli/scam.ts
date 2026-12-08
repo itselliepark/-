@@ -4,7 +4,7 @@ import type {EditSpec} from './types';
 // Original has 1 kHz beeps at 3.6–4.1s and 64.8–65.1s (kept).
 export const scam: EditSpec = {
   video: 'media/scam_cut.mp4',
-  duration: 63.75,
+  duration: 64.18,
   subs: [
     {t: 0.14, text: '아니, 첫 회사 입사하자마자'},
     {t: 1.1, text: '50만 원 사기가', style: 'red'},
@@ -47,8 +47,9 @@ export const scam: EditSpec = {
     {t: 36.17, text: '사장님 부탁이라고 하고'},
     {t: 37.6, text: '결제를 하려는데'},
     {t: 38.8, text: '중간에 문자가 계속 와요', style: 'red'},
-    {t: 40.1, text: '"결제는 했니?"', style: 'yellow'},
-    {t: 41.47, text: '"카드 번호는 언제 보내줄 수 있니?"', style: 'yellow'},
+    {t: 40.1, text: '"기프트카드 찾았어?"', style: 'yellow'},
+    {t: 41.1, text: '"결제는 했니?"', style: 'yellow'},
+    {t: 41.6, text: '"카드 번호는 언제 보내줄 수 있니?"', style: 'yellow'},
     {t: 42.27, text: '이러면서 문자를 보내니까'},
     {t: 43.37, text: '저는 또 마음이 급해지잖아요', style: 'red'},
     {t: 44.67, text: '그래서 얼른 결제하고'},
@@ -64,15 +65,15 @@ export const scam: EditSpec = {
     {t: 55.07, text: '이거 어디에 쓰려고?"', style: 'yellow'},
     {t: 56.41, text: '그랬더니 사장님이'},
     {t: 57.59, text: '"어? 뭔 소리야?', style: 'red'},
-    {t: 58.32, text: '그거 나 아니야!"', style: 'red'},
-    {t: 59.33, text: '이렇게 된 거예요'},
-    {t: 59.87, text: '그래서 저는 카드를'},
-    {t: 60.47, text: '막 긁다가'},
-    {t: 61.27, text: '그걸 딱 전화로 듣는데'},
-    {t: 62.53, text: '하...', style: 'yellow'},
-    {t: 63.0, text: '(삐-)', style: 'red'},
+    {t: 58.75, text: '그거 나 아니야!"', style: 'red'},
+    {t: 59.76, text: '이렇게 된 거예요'},
+    {t: 60.3, text: '그래서 저는 카드를'},
+    {t: 60.9, text: '막 긁다가'},
+    {t: 61.7, text: '그걸 딱 전화로 듣는데'},
+    {t: 62.96, text: '하...', style: 'red'},
+    {t: 63.43, text: 'X 됐다...', style: 'red'},
   ],
-  zooms: [[1.1, 2.4], [3.6, 4.9], [26.71, 27.73], [33.77, 35.27], [43.37, 44.67], [57.59, 59.33], [62.53, 63.74]],
+  zooms: [[1.1, 2.4], [3.6, 4.9], [26.71, 27.73], [33.77, 35.27], [43.37, 44.67], [57.59, 59.76], [62.96, 64.17]],
   // Re-enactment panels requested on the board (scam-v1 comments). English, as the real messages were.
   chats: [
     {start: 8.25, end: 11.9, kind: 'mail', title: 'Boss (CEO)', subtitle: 'Quick favor', msgs: [
@@ -87,16 +88,14 @@ export const scam: EditSpec = {
       {t: 22.33, text: 'Sure! How much do you need?', me: true},
       {t: 24.33, text: '$500. Scratch the back and send me pics of the card numbers.'},
     ]},
-    {start: 30.63, end: 37.6, kind: 'person', title: 'Cashier', msgs: [
-      {t: 31.23, text: "That's a lot on gift cards."},
-      {t: 32.47, text: 'Are you sure you want to buy these?'},
-      {t: 33.77, text: 'Did someone ask you to? It could be a scam.'},
-      {t: 35.27, text: "It's okay! My boss asked me to.", me: true},
+    {start: 31.23, end: 35.27, kind: 'person', title: 'Cashier', msgs: [
+      {t: 32.47, text: 'Are you sure you want to buy all of these?'},
+      {t: 33.77, text: 'Make sure this is not a scam.'},
     ]},
-    {start: 38.8, end: 44.67, kind: 'sms', title: 'Boss', subtitle: 'Text Message', msgs: [
-      {t: 39.1, text: 'Did you get the gift cards?'},
-      {t: 40.1, text: 'Have you paid?'},
-      {t: 41.47, text: 'When can you send me the card numbers?'},
+    {start: 40.1, end: 43.37, kind: 'sms', title: 'Boss', subtitle: 'Text Message', msgs: [
+      {t: 40.1, text: 'Did you find the gift cards?'},
+      {t: 41.1, text: 'Have you paid?'},
+      {t: 41.6, text: 'When can you send me the card numbers?'},
     ]},
   ],
   tips: [],
