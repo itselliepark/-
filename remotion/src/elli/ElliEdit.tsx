@@ -88,6 +88,49 @@ const Pop: React.FC<{from: number; children: React.ReactNode; style?: React.CSSP
 };
 
 
+// Re-enactment panels: iOS-like mail notification / text thread / in-person talk, frosted glass.
+const BUB_THEM: React.CSSProperties = {background: '#E9E9EB', color: '#111'};
+const BUB_ME: React.CSSProperties = {background: '#0A84FF', color: '#fff'};
+const ChatPanel: React.FC<{c: NonNullable<EditSpec['chats']>[number]; t: number; fps: number; skin: SkinDef}> = ({c, t, fps, skin}) => {
+  const msgs = c.msgs.filter((m) => t >= m.t).slice(-4);
+  const surface: React.CSSProperties = {...skin.surface, background: 'rgba(255,255,255,.84)', borderRadius: 44, width: 820, padding: '26px 32px', display: 'flex', flexDirection: 'column', gap: 14};
+  if (c.kind === 'mail') {
+    return (
+      <div style={surface}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+          <div style={{width: 58, height: 58, borderRadius: 14, background: 'linear-gradient(180deg,#5AC8FA,#0A84FF)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34}}>✉️</div>
+          <div style={{fontFamily: 'PretendardSB', fontSize: 28, color: '#6b6b70', flex: 1}}>MAIL</div>
+          <div style={{fontFamily: 'PretendardSB', fontSize: 26, color: '#8e8e93'}}>now</div>
+        </div>
+        <div style={{fontFamily: 'PretendardB', fontSize: 38, color: '#111'}}>{c.title}</div>
+        {c.subtitle ? <div style={{fontFamily: 'PretendardSB', fontSize: 32, color: '#111'}}>{c.subtitle}</div> : null}
+        {msgs.map((m) => (
+          <Pop key={m.text} from={Math.round(m.t * fps)}>
+            <div style={{fontFamily: 'PretendardM', fontSize: 32, color: '#3a3a3c', lineHeight: 1.35}}>{m.text}</div>
+          </Pop>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div style={surface}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16, paddingBottom: 10, borderBottom: '1.5px solid rgba(0,0,0,.08)'}}>
+        <div style={{width: c.kind === 'talk' ? 84 : 64, height: c.kind === 'talk' ? 84 : 64, borderRadius: '50%', background: c.kind === 'talk' ? 'rgba(1,97,198,.12)' : 'linear-gradient(180deg,#a8adb7,#858a94)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: c.kind === 'talk' ? 54 : 32, color: '#fff', fontFamily: 'PretendardB'}}>{c.avatar ?? c.title.slice(0, 1)}</div>
+        <div style={{display: 'flex', flexDirection: 'column'}}>
+          <div style={{fontFamily: 'PretendardB', fontSize: 36, color: '#111'}}>{c.title}</div>
+          {c.subtitle ? <div style={{fontFamily: 'PretendardSB', fontSize: 25, color: '#8e8e93'}}>{c.subtitle}</div> : null}
+        </div>
+      </div>
+      {msgs.map((m) => (
+        <Pop key={m.text} from={Math.round(m.t * fps)} style={{display: 'flex', justifyContent: m.me ? 'flex-end' : 'flex-start', transformOrigin: m.me ? '100% 50%' : '0% 50%'}}>
+          <div style={{...(m.me ? BUB_ME : BUB_THEM), fontFamily: 'PretendardM', fontSize: 33, lineHeight: 1.3, padding: '14px 24px', borderRadius: 30, maxWidth: 600}}>{m.text}</div>
+        </Pop>
+      ))}
+    </div>
+  );
+};
+
 // Card skins. 'solid' is the v3 look; the glass skins are frosted, rounded "Apple glass" variants.
 export type Skin = 'solid' | 'glass' | 'glassDark' | 'glassMint' | 'glassPills' | 'frost65' | 'frost80';
 type SkinDef = {surface: React.CSSProperties; heading: string; key: string; body: string; tip: React.CSSProperties; label: React.CSSProperties; pills?: boolean};
@@ -204,6 +247,7 @@ export const ElliEdit: React.FC<{spec: EditSpec; skin?: Skin}> = ({spec, skin: s
   const bubbles = (spec.bubbles ?? []).filter((x) => t >= x.start && t < x.end);
   const scatter = (spec.scatter ?? []).filter((x) => t >= x.start && t < x.end);
   const overlay = (spec.overlays ?? []).find((x) => t >= x.start && t < x.end);
+  const chat = (spec.chats ?? []).find((x) => t >= x.start && t < x.end);
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: '50% 38%'}}>
@@ -249,6 +293,11 @@ export const ElliEdit: React.FC<{spec: EditSpec; skin?: Skin}> = ({spec, skin: s
               <Img src={staticFile(overlay.src)} style={{width: overlay.width ?? 820, display: 'block', borderRadius: 30}} />
             </div>
           )}
+        </Pop>
+      ) : null}
+      {chat ? (
+        <Pop key={chat.start} from={Math.round(chat.start * fps)} style={{position: 'absolute', top: SAFE_TOP + 10, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+          <ChatPanel c={chat} t={t} fps={fps} skin={skin} />
         </Pop>
       ) : null}
       {spec.list && t >= spec.list.start && t < spec.list.end ? (

@@ -73,6 +73,30 @@ export const scam: EditSpec = {
     {t: 63.0, text: '(삐-)', style: 'red', label: '2편에서 계속 👀'},
   ],
   zooms: [[1.1, 2.4], [3.6, 4.9], [26.71, 27.73], [33.77, 35.27], [43.37, 44.67], [57.59, 59.33], [62.53, 63.74]],
+  // Re-enactment panels requested on the board (scam-v1 comments). English, as the real messages were.
+  chats: [
+    {start: 8.25, end: 11.9, kind: 'mail', title: 'Boss (CEO)', subtitle: 'Quick favor', msgs: [
+      {t: 9.4, text: 'Are you available? I need you to handle something for me urgently.'},
+      {t: 11.0, text: 'Please send me your cell number. Thanks.'},
+    ]},
+    {start: 12.9, end: 27.87, kind: 'sms', title: 'Boss', subtitle: 'Text Message', msgs: [
+      {t: 13.4, text: "I'm in a meeting right now. I need Apple gift cards for a client."},
+      {t: 15.3, text: 'Can you pick them up for me?'},
+      {t: 22.33, text: 'Sure! How much do you need?', me: true},
+      {t: 24.33, text: '$500. Scratch the back and send me pics of the card numbers.'},
+    ]},
+    {start: 30.63, end: 37.6, kind: 'talk', title: 'Cashier', avatar: '🧑‍💼', msgs: [
+      {t: 31.23, text: "That's a lot on gift cards."},
+      {t: 32.47, text: 'Are you sure you want to buy these?'},
+      {t: 33.77, text: 'Did someone ask you to? It could be a scam.'},
+      {t: 35.27, text: "It's okay! My boss asked me to.", me: true},
+    ]},
+    {start: 38.8, end: 44.67, kind: 'sms', title: 'Boss', subtitle: 'Text Message', msgs: [
+      {t: 39.1, text: 'Did you get the gift cards?'},
+      {t: 40.1, text: 'Have you paid?'},
+      {t: 41.47, text: 'When can you send me the card numbers?'},
+    ]},
+  ],
   tips: [],
   total: 0,
   cards: [],

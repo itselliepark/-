@@ -30,6 +30,9 @@ export type EditSpec = {
   list?: {start: number; end: number; title: string; items: {t: number; text: string}[]};
   overlays?: {start: number; end: number; src: string; width?: number; frame?: boolean}[];
   scatter?: {start: number; end: number; emoji: string; x: number; y: number; rot?: number}[];
+  // Re-enactment UI panels (mail notification, text thread, in-person talk); each message pops at its t.
+  chats?: {start: number; end: number; kind: 'mail' | 'sms' | 'talk'; title: string; subtitle?: string; avatar?: string;
+    msgs: {t: number; text: string; me?: boolean}[]}[];
   cta?: {start: number; text: string};
   sfx: Sfx[];
 };
