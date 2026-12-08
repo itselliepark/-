@@ -10,8 +10,8 @@ export const scam: EditSpec = {
     {t: 1.1, text: '50만 원 사기가', style: 'red'},
     {t: 1.71, text: '웬말이냐고'},
     {t: 2.4, text: '뭔가 찜찜하다 싶으면', style: 'yellow'},
-    {t: 3.6, text: '○○○ 먼저 확인하세요', style: 'mint'},
-    {t: 4.9, text: '3년 전에', style: 'mint', label: '📌 실제로 겪은 일'},
+    {t: 3.6, text: '(삐-) 먼저 확인하세요', style: 'mint'},
+    {t: 4.9, text: '3년 전에', style: 'mint'},
     {t: 5.4, text: '제가 캐나다에서'},
     {t: 6.0, text: '처음 회사 입사하고'},
     {t: 6.8, text: '얼마 안 됐을 때인데'},
@@ -42,7 +42,7 @@ export const scam: EditSpec = {
     {t: 30.63, text: '캐셔가'},
     {t: 31.23, text: '금액이 크니까'},
     {t: 32.47, text: '확실히 사는 거 맞냐'},
-    {t: 33.77, text: '스캠 의심되는 거 없냐', style: 'yellow', label: '👀 캐셔가 먼저 눈치챔'},
+    {t: 33.77, text: '스캠 의심되는 거 없냐', style: 'yellow'},
     {t: 35.27, text: '그래서 괜찮다고'},
     {t: 36.17, text: '사장님 부탁이라고 하고'},
     {t: 37.6, text: '결제를 하려는데'},
@@ -70,22 +70,24 @@ export const scam: EditSpec = {
     {t: 60.47, text: '막 긁다가'},
     {t: 61.27, text: '그걸 딱 전화로 듣는데'},
     {t: 62.53, text: '하...', style: 'yellow'},
-    {t: 63.0, text: '(삐-)', style: 'red', label: '2편에서 계속 👀'},
+    {t: 63.0, text: '(삐-)', style: 'red'},
   ],
   zooms: [[1.1, 2.4], [3.6, 4.9], [26.71, 27.73], [33.77, 35.27], [43.37, 44.67], [57.59, 59.33], [62.53, 63.74]],
   // Re-enactment panels requested on the board (scam-v1 comments). English, as the real messages were.
   chats: [
     {start: 8.25, end: 11.9, kind: 'mail', title: 'Boss (CEO)', subtitle: 'Quick favor', msgs: [
-      {t: 9.4, text: 'Are you available? I need you to handle something for me urgently.'},
-      {t: 11.0, text: 'Please send me your cell number. Thanks.'},
+      {t: 8.25, text: 'Are you available? I need you to handle something for me urgently.'},
+      {t: 8.25, text: 'Please send me your cell number. Thanks.'},
     ]},
-    {start: 12.9, end: 27.87, kind: 'sms', title: 'Boss', subtitle: 'Text Message', msgs: [
+    {start: 12.9, end: 17.33, kind: 'sms', title: 'Boss', subtitle: 'Text Message', msgs: [
       {t: 13.4, text: "I'm in a meeting right now. I need Apple gift cards for a client."},
       {t: 15.3, text: 'Can you pick them up for me?'},
+    ]},
+    {start: 22.33, end: 27.87, kind: 'sms', title: 'Boss', subtitle: 'Text Message', msgs: [
       {t: 22.33, text: 'Sure! How much do you need?', me: true},
       {t: 24.33, text: '$500. Scratch the back and send me pics of the card numbers.'},
     ]},
-    {start: 30.63, end: 37.6, kind: 'talk', title: 'Cashier', avatar: '🧑‍💼', msgs: [
+    {start: 30.63, end: 37.6, kind: 'person', title: 'Cashier', msgs: [
       {t: 31.23, text: "That's a lot on gift cards."},
       {t: 32.47, text: 'Are you sure you want to buy these?'},
       {t: 33.77, text: 'Did someone ask you to? It could be a scam.'},

@@ -52,7 +52,7 @@ const Subtitle: React.FC<{sub: Sub; age: number}> = ({sub}) => {
       <div style={{...base, fontFamily: 'PretendardM', fontSize: 50, color: '#fff', textShadow: '0 2px 6px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.8)'}}>{sub.text}</div>
     ) : (
       <div style={{...base, top: SUB_Y - 8, fontFamily: style === 'mint' ? 'Anemone' : 'Kkubulim', fontSize: size,
-        color: style === 'mint' ? C.mint : style === 'yellow' ? C.yellow : C.red, textShadow: style === 'mint' ? EMPH_SHADOW : RED_SHADOW}}>{sub.text}</div>
+        color: style === 'mint' ? C.mint : style === 'yellow' ? C.yellow : C.red, textShadow: style === 'red' ? RED_SHADOW : EMPH_SHADOW}}>{sub.text}</div>
     );
   return (
     <>
@@ -109,6 +109,29 @@ const ChatPanel: React.FC<{c: NonNullable<EditSpec['chats']>[number]; t: number;
             <div style={{fontFamily: 'PretendardM', fontSize: 32, color: '#3a3a3c', lineHeight: 1.35}}>{m.text}</div>
           </Pop>
         ))}
+      </div>
+    );
+  }
+  if (c.kind === 'person') {
+    // Face-to-face talk: a black silhouette of the other person with plain speech bubbles beside it (no phone UI).
+    const bub: React.CSSProperties = {...GLASS_FX, background: 'rgba(255,255,255,.9)', color: '#111', fontFamily: 'PretendardSB', fontSize: 36, lineHeight: 1.3,
+      padding: '18px 30px', borderRadius: 40, boxShadow: '0 8px 24px rgba(0,0,0,.18)', maxWidth: 640};
+    return (
+      <div style={{width: 960, display: 'flex', alignItems: 'flex-start', gap: 22}}>
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, flexShrink: 0}}>
+          <svg width="210" height="250" viewBox="0 0 210 250">
+            <circle cx="105" cy="70" r="54" fill="#111" />
+            <path d="M10 250 C10 170 50 135 105 135 C160 135 200 170 200 250 Z" fill="#111" />
+          </svg>
+          <span style={{fontFamily: 'PretendardB', fontSize: 30, color: '#fff', textShadow: EMPH_SHADOW}}>{c.title}</span>
+        </div>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 14, paddingTop: 10, flex: 1}}>
+          {msgs.map((m) => (
+            <Pop key={m.text} from={Math.round(m.t * fps)} style={{display: 'flex', justifyContent: m.me ? 'flex-end' : 'flex-start', transformOrigin: m.me ? '100% 50%' : '0% 50%'}}>
+              <div style={{...bub, ...(m.me ? {background: 'rgba(139,235,252,.92)'} : {}), borderBottomLeftRadius: m.me ? 40 : 10, borderBottomRightRadius: m.me ? 10 : 40}}>{m.text}</div>
+            </Pop>
+          ))}
+        </div>
       </div>
     );
   }
