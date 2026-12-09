@@ -84,7 +84,10 @@ const Pop: React.FC<{from: number; children: React.ReactNode; style?: React.CSSP
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const s = spring({frame: f - from, fps, config: {damping: 14, stiffness: 220}});
-  return <div style={{...style, transform: `scale(${0.8 + 0.2 * s})`, opacity: Math.min(1, s * 1.5)}}>{children}</div>;
+  // Once the pop has basically landed, drop the transform entirely: a spring that keeps wobbling by
+  // fractions of a pixel makes text re-rasterize every frame, which reads as flicker in the render.
+  if (f - from > 8 && Math.abs(1 - s) < 0.02) return <div style={style}>{children}</div>;
+  return <div style={{...style, transform: `scale(${(0.8 + 0.2 * s).toFixed(3)})`, opacity: Math.min(1, s * 1.5)}}>{children}</div>;
 };
 
 
