@@ -10,7 +10,7 @@ export const scam: EditSpec = {
     {t: 1.1, text: '50만 원 사기가', style: 'red'},
     {t: 1.71, text: '웬말이냐고'},
     {t: 2.4, text: '뭔가 찜찜하다 싶으면', style: 'yellow'},
-    {t: 3.6, text: '(삐-) 먼저 확인하세요', style: 'mint'},
+    {t: 3.6, text: "'이거' 먼저 확인하세요", style: 'mint'},
     {t: 4.9, text: '3년 전에', style: 'mint'},
     {t: 5.4, text: '제가 캐나다에서'},
     {t: 6.0, text: '처음 회사 입사하고'},
