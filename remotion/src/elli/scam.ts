@@ -71,7 +71,7 @@ export const scam: EditSpec = {
     {t: 61.6, text: '막 긁다가'},
     {t: 62.4, text: '그걸 딱 전화로 듣는데'},
     {t: 63.66, text: '하...', style: 'red'},
-    {t: 64.46, text: 'X 됐다...', style: 'red'},
+    {t: 64.9, text: 'X 됐다...', style: 'red'},
   ],
   zooms: [[1.1, 2.4], [3.6, 4.9], [26.78, 27.8], [34.0, 35.5], [43.8, 45.1], [58.02, 60.19], [63.66, 65.47]],
   // Re-enactment panels requested on the board (scam-v1 comments). English, as the real messages were.
